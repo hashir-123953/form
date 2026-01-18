@@ -3,28 +3,181 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>document</title>
-    <link rel="stylesheet" href="index.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alata&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>Validation</title>
+    <style>
+        *{
+            padding: 0px;
+            margin: 0px;
+        }
+        #main{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+           width :760px;
+        height: 550px;
+         
+        margin: 10px 290px ;
+        border: 3px black solid;
+        background-color: darkslategrey;
+        }
+     
+        #login{
+            padding-top:40px;
+            padding-left: 20px;
+            padding-right: 20px;
+            
+        }
+        h2,label{
+            text-transform: uppercase;
+            line-height: 40px;
+            font-family: 'Times New Roman', Times, serif;
+            letter-spacing: 7px;
+            color: white;
+        }
+        button{
+            line-height: 30px;
+            text-transform: uppercase;
+            width: 80px;
+            height: 30px;
+            border-radius: 7px; margin-top: 30px;
+            background-color: gray;
+            color: black;
+
+            
+        }
+        .ii{
+            /* letter-spacing: 7px; */
+        width: 300px;
+        height: 25px;
+        border-radius: 25px;
+        text-align: center;
+        font-family: 'Times New Roman', Times, serif;
+       }
+#chechbox{
+ margin-top: 20px;
+}
+#img{
+    padding: 20px;
+    object-fit: cover;
+    opacity: 1;
+}h2{
+color:dimgrey;
+text-decoration: underline;
+text-decoration-color: rgb(183, 186, 186);
+text-decoration-thickness: 1px;
+}
+#name-error , #password-eroor ,#email-error{
+         color: red;
+}
+@media screen and (max-width:767px) {
+   #main{
+    grid-template-columns: 1fr;
+     width :460px;
+        height: 900px;
+          margin: 8px 10px ;
+   }
+   #img{
+    padding-left: 50px;
+   }
+    #login{
+            padding-top:18px;
+            padding-left: 40px;
+            padding-right: 20px;
+            
+        }
+}
+@media screen and (max-width:1024px) {
+   #main{
+  
+          margin: 10px 100px ;
+   }}
+   #name,#email,#Password{
+    background-color: grey;
+    color: white;
+   }
+   input::placeholder {
+    color: white;   /* Yahan apna desired color use karein */
+     /* Optional: placeholder ka transparency control */
+
+}
+
+
+
+  </style>
 </head>
 <body>
-    <header>
-        <nav class="dotone">
-         <li class="one">Sign In</li>
-         <li class="two">Tracking Info</li>
-         <li class="three">Gifting</li>
-         <li class="four">Perfect gift, Every time. <a href="#">Click here to shop E-Gift Cards!</a></li>
-         <li class="five">WELCOME TO J.</li>
-    </nav>
-    <nav class="dottwo">
-        <li>PK</li>
-        <li><img src="https://www.junaidjamshed.com/media/logo/stores/1/new_logo.png" title="J. Junaid Jamshed" alt="J. Junaid Jamshed" width="170" height="42"></li>
-        <li>Search</li>
-        <li>Cart</li>
-        <li>PKR <img src="downarrow_121316.svg" alt=""></li>
-    </nav>
-</header>
+    <div id="main">
+        <div id="img">
+            <img src="img/imgry.jpg" alt=""  width="350px" height="420px">
+        </div>
+    <form id="login" novalidate>
+        <h2 >Login</h2>
+        <label >Username:-</label>
+        <div><input type="text"  id="name"class="ii" placeholder="Enter your Name" required></div>
+        <div id="name-error"></div>
+        
+        <label  >Email:-</label>
+        <div> <input   id="email"type="email"class="ii" placeholder="Enter your Email" required ></div>
+        <div id="email-error"></div>
+        
+        <label  >Password:-</label>
+       <div> <input   id="Password" type="password" class="ii" placeholder="Enter your Password" required ></div>
+        <div id="password-eroor"></div>
+    
+       <div> <input type="checkbox" name=" " id="chechbox" required ><span>I agree with term & conditions</span></div>
+        <div></div>
+
+
+<button type="submit">Login</button>
+    </form>
+    </div>
+    <script>
+        const form=document.getElementById("login");
+        const userName=document.getElementById("name");
+        const userPassword=document.getElementById("Password");
+        const nameError=document.getElementById("name-error");
+        const passwordError=document.getElementById("password-eroor");
+        const userEmail=document.getElementById("email");
+        const emailError=document.getElementById("email-error");
+
+        form.addEventListener("submit",function(event){
+            event.preventDefault();
+            
+            nameError.textContent='';
+            passwordError.textContent='';
+            emailError.textContent='';
+
+            const userNameVale=userName.value.trim();
+            const userPasswordValue=userPassword.value;
+            const useremailVAlue=userEmail.value;
+
+            const userNamePattern=/^[A-Za-z]+[^0-9]{3,}$/;
+            const userPasswordPattern=/^[A-Za-z0-9]{8,}$/;
+            const userEamilPattern=/^[A-Za-z0-9._%+-]+@gmail\.com$/;
+            
+            let isvalid=true;
+
+            if(!userNamePattern.test(userNameVale)){
+                nameError.textContent="User Name Sohould Be Atleast Of 3 Character"
+                // nameError.textContent="User Name Only Contain Character"
+                isvalid=false;
+
+            }
+          
+            if(!userPasswordPattern.test(userPasswordValue)){
+                passwordError.textContent="User Password Should Be Atleast Of 8 Character"
+                isvalid=false;
+
+            }
+            if(!userEamilPattern.test(useremailVAlue)){
+                emailError.textContent="User Email Should Be In The Format eg(abc@gmail.com)"
+                isvalid=false;
+            }
+            if(isvalid){
+                alert("login succesfull")
+            }
+            
+          
+        })
+    </script>
 </body>
 </html>
